@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "doctor-profile",
+      "description": "Professional doctor profile",
+      "imageUrl": "https://picsum.photos/seed/doctor1/200/200",
+      "imageHint": "doctor profile"
+    },
+    {
+      "id": "xray-sample",
+      "description": "Chest X-ray scan for AI analysis",
+      "imageUrl": "https://picsum.photos/seed/xray/800/600",
+      "imageHint": "chest xray"
+    },
+    {
+      "id": "lab-report",
+      "description": "Patient lab report sample",
+      "imageUrl": "https://picsum.photos/seed/lab/800/1000",
+      "imageHint": "medical report"
+    }
+  ]
 }

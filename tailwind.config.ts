@@ -11,7 +11,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        headline: ['Space Grotesk', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
@@ -48,6 +48,17 @@ export default {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
+        indigo: {
+          DEFAULT: '#4E4AD8',
+          light: '#6E6AF2',
+          dark: '#3A36B3',
+        },
+        sky: {
+          DEFAULT: '#E6E7F8',
+        },
+        cerulean: {
+          DEFAULT: '#2581EB',
+        },
         chart: {
           '1': 'hsl(var(--chart-1))',
           '2': 'hsl(var(--chart-2))',
