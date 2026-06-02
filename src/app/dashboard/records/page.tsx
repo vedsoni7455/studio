@@ -13,14 +13,15 @@ import {
   Filter, 
   Download, 
   Eye, 
-  Trash2,
   Calendar,
   Share2,
   CheckCircle2,
   Clock,
-  MoreVertical
+  MoreVertical,
+  MessageSquare
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
 
 const records = [
   {
@@ -72,6 +73,20 @@ const records = [
 
 export default function RecordsPage() {
   const [searchTerm, setSearchTerm] = useState("");
+  const { toast } = useToast();
+
+  const handleDownload = (recordTitle: string) => {
+    toast({
+      title: "Download Started",
+      description: `Preparing ${recordTitle} for download...`,
+    });
+  };
+
+  const filteredRecords = records.filter(record => 
+    record.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    record.patientName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    record.type.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
     <div className="max-w-7xl mx-auto space-y-6 pb-12 animate-in fade-in duration-500">
@@ -153,7 +168,7 @@ export default function RecordsPage() {
            </div>
 
            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {records.map((record) => (
+              {filteredRecords.map((record) => (
                 <Card key={record.id} className="border-none shadow-md shadow-indigo/5 bg-white group hover:shadow-xl transition-all border-l-4 border-l-transparent hover:border-l-indigo">
                   <CardContent className="p-5 flex gap-4">
                     <div className="size-14 rounded-2xl bg-indigo/5 flex items-center justify-center shrink-0 text-indigo group-hover:bg-indigo group-hover:text-white transition-colors">
@@ -183,7 +198,12 @@ export default function RecordsPage() {
                             <span className="text-xs font-bold text-indigo-dark/70">{record.patientName}</span>
                          </div>
                          <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                            <Button variant="outline" size="icon" className="size-8 rounded-lg border-indigo/10 text-indigo">
+                            <Button 
+                              variant="outline" 
+                              size="icon" 
+                              className="size-8 rounded-lg border-indigo/10 text-indigo"
+                              onClick={() => handleDownload(record.title)}
+                            >
                               <Download className="size-4" />
                             </Button>
                             <Button variant="outline" size="icon" className="size-8 rounded-lg border-indigo/10 text-indigo">
@@ -197,32 +217,19 @@ export default function RecordsPage() {
               ))}
            </div>
 
-           {records.length > 5 && (
-             <Button variant="ghost" className="w-full h-12 rounded-xl text-indigo font-bold hover:bg-indigo/5">
-                Load more records
-             </Button>
+           {filteredRecords.length === 0 && (
+             <div className="py-20 flex flex-col items-center justify-center text-center space-y-4">
+               <div className="size-16 rounded-full bg-indigo/5 flex items-center justify-center">
+                 <FileText className="size-8 text-indigo/20" />
+               </div>
+               <div>
+                 <h3 className="text-lg font-headline font-bold text-indigo-dark">No records found</h3>
+                 <p className="text-sm text-muted-foreground max-w-xs">No clinical documents match your current search terms.</p>
+               </div>
+             </div>
            )}
         </div>
       </div>
     </div>
-  );
-}
-
-function MessageSquare(props: any) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-    </svg>
   );
 }
