@@ -80,9 +80,20 @@ export function SidebarNav() {
         <SidebarSeparator className="mb-4 bg-sidebar-border" />
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton className="flex items-center gap-3 px-4 py-6 rounded-xl text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-white">
-              <Settings className="size-5" />
-              <span className="font-medium">Settings</span>
+            <SidebarMenuButton 
+              asChild
+              isActive={pathname === "/dashboard/settings"}
+              className={cn(
+                "flex items-center gap-3 px-4 py-6 rounded-xl transition-all duration-200",
+                pathname === "/dashboard/settings" 
+                  ? "bg-primary text-white shadow-lg shadow-primary/20" 
+                  : "text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-white"
+              )}
+            >
+              <Link href="/dashboard/settings">
+                <Settings className="size-5" />
+                <span className="font-medium">Settings & Help</span>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
