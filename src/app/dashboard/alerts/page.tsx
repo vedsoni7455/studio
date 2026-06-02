@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -106,7 +105,7 @@ export default function AlertsPage() {
                   <div className="flex flex-wrap items-center gap-3">
                     <Badge variant="outline" className={cn("text-[10px] font-bold uppercase tracking-widest h-5", getSeverityStyles(alert.severity))}>
                       {alert.severity}
-                    </severity>
+                    </Badge>
                     <span className="text-xs font-bold text-indigo-dark">{alert.type}</span>
                     <span className="text-[10px] text-muted-foreground flex items-center gap-1">
                       <Clock className="size-3" />
