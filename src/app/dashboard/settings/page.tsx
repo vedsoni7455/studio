@@ -1,8 +1,9 @@
+
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Download, HelpCircle, Info, ExternalLink, Shield } from "lucide-react";
+import { Download, HelpCircle, Info, ExternalLink, Shield, Code2 } from "lucide-react";
 
 export default function SettingsPage() {
   return (
@@ -18,27 +19,36 @@ export default function SettingsPage() {
           <CardHeader>
             <div className="flex items-center gap-3">
               <div className="size-10 rounded-xl bg-indigo/10 flex items-center justify-center text-indigo">
-                <Download className="size-5" />
+                <Code2 className="size-5" />
               </div>
               <div>
-                <CardTitle className="text-lg font-headline font-bold">How to Download Code</CardTitle>
-                <CardDescription>Follow these steps to get your project ZIP file</CardDescription>
+                <CardTitle className="text-lg font-headline font-bold">How to Export Your Code</CardTitle>
+                <CardDescription>Follow these steps to download your project ZIP</CardDescription>
               </div>
             </div>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid gap-4">
+          <CardContent className="space-y-6">
+            <div className="grid gap-6">
               <div className="flex gap-4 items-start">
-                <div className="size-6 rounded-full bg-indigo text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</div>
-                <p className="text-sm text-indigo-dark/80">Look at the **top right corner** of the Firebase Studio interface (outside of this preview window).</p>
+                <div className="size-8 rounded-full bg-indigo text-white flex items-center justify-center text-sm font-bold shrink-0 mt-0.5 shadow-md shadow-indigo/20">1</div>
+                <div>
+                  <p className="font-bold text-indigo-dark">Find the Code Icon</p>
+                  <p className="text-sm text-indigo-dark/70">In the very top-right corner of the browser window (the dark header bar), look for the <strong>{`</>`} (Code)</strong> icon. It is located just to the left of the blue "Publish" button.</p>
+                </div>
               </div>
               <div className="flex gap-4 items-start">
-                <div className="size-6 rounded-full bg-indigo text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</div>
-                <p className="text-sm text-indigo-dark/80">Click the button labeled **"Download"** or the icon showing an **arrow pointing down**.</p>
+                <div className="size-8 rounded-full bg-indigo text-white flex items-center justify-center text-sm font-bold shrink-0 mt-0.5 shadow-md shadow-indigo/20">2</div>
+                <div>
+                  <p className="font-bold text-indigo-dark">Open the Code Panel</p>
+                  <p className="text-sm text-indigo-dark/70">Clicking the <strong>{`</>`} icon</strong> will open a panel showing all your source files.</p>
+                </div>
               </div>
               <div className="flex gap-4 items-start">
-                <div className="size-6 rounded-full bg-indigo text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</div>
-                <p className="text-sm text-indigo-dark/80">A ZIP file containing all your project files, including components, AI flows, and configuration, will be generated and downloaded to your computer.</p>
+                <div className="size-8 rounded-full bg-indigo text-white flex items-center justify-center text-sm font-bold shrink-0 mt-0.5 shadow-md shadow-indigo/20">3</div>
+                <div>
+                  <p className="font-bold text-indigo-dark">Click Download</p>
+                  <p className="text-sm text-indigo-dark/70">Inside that panel, look for a <strong>"Download"</strong> or <strong>"Export ZIP"</strong> button. This will download everything: your components, AI flows, and configuration.</p>
+                </div>
               </div>
             </div>
           </CardContent>
