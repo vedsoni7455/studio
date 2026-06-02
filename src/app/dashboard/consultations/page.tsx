@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   Video, 
   Mic, 
@@ -18,6 +19,7 @@ import {
   ChevronRight
 } from "lucide-react";
 import { teleconsultationTranslator } from "@/ai/flows/teleconsultation-translator";
+import { cn } from "@/lib/utils";
 
 export default function ConsultationsPage() {
   const [messages, setMessages] = useState<{ text: string, sender: 'doctor' | 'patient', translated?: string }[]>([
@@ -180,8 +182,4 @@ export default function ConsultationsPage() {
       </div>
     </div>
   );
-}
-
-function cn(...inputs: any[]) {
-  return inputs.filter(Boolean).join(' ');
 }
